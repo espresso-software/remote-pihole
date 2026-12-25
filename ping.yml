@@ -1,0 +1,11 @@
+---
+- name: Validate target
+  ansible.builtin.import_playbook: guard-target.yml
+
+- name: Ping target hosts
+  hosts:
+    - "{{ target_hosts | mandatory }}"
+  gather_facts: false
+  tasks:
+    - name: Ping target hosts
+      ansible.builtin.ping:
